@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.23](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.22...v2.0.23) (2026-12-01)
+
+
+### Bug Fixes
+
+* pin Christmas-compatible library v2.20.1 ([a5fe874](https://github.com/atharray/geopixelcons-plusplus/commit/a5fe8740e6a08ded4032c075852a6060d3e3b0b9))
+
 ## [2.0.22](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.21...v2.0.22) (2026-10-08)
 
 
