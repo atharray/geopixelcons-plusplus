@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.25](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.24...v2.0.25) (2026-12-06)
+
+
+### Bug Fixes
+
+* load GeoPixelcons library v2.21.1 to restore template layers from JSON ([#62](https://github.com/atharray/geopixelcons-plusplus/issues/62)) ([4ed6519](https://github.com/atharray/geopixelcons-plusplus/commit/4ed6519363e453f831a9b0bbd1d73c41a3b94dca))
+
 ## [2.0.24](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.23...v2.0.24) (2026-12-05)
 
 
