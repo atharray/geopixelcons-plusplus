@@ -8,7 +8,7 @@
 // @author       ariapokoteng, Manako, D.V.H., JainIlluverii, September
 // @match        *://geopixels.net/*
 // @match        *://*.geopixels.net/*
-// @require      https://cdn.jsdelivr.net/gh/atharray/geopixelcons-library@v2.22.0/dist/geopixelcons-library.js#sha256-De5DjvZi8jZFuCtYWfXsVr+9uuVXwpJRnEXtNCcTYmM=
+// @require      https://cdn.jsdelivr.net/gh/atharray/geopixelcons-library@v2.23.0/dist/geopixelcons-library.js#sha256-qUhSGSQUlR29uiFRtn521VS6HpB181ToIjRu+BzQlhU=
 // @grant        GM_download
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
