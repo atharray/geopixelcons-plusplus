@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.29](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.28...v2.0.29) (2026-12-25)
+
+
+### Bug Fixes
+
+* load GeoPixelcons library v2.25.0 ([#71](https://github.com/atharray/geopixelcons-plusplus/issues/71)) ([9e4d7e8](https://github.com/atharray/geopixelcons-plusplus/commit/9e4d7e8f30757718768a043e124538b06d9f1fcf))
+
 ## [2.0.28](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.27...v2.0.28) (2026-12-15)
 
 

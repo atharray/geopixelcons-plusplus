@@ -1,7 +1,7 @@
 {
   "name": "geopixelcons-plusplus",
   "private": true,
-  "version": "2.0.28",
+  "version": "2.0.29",
   "description": "Thin GeoPixelcons++ Greasyfork shell",
   "scripts": {
     "build": "node build.js",
