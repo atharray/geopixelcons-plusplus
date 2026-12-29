@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.30](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.29...v2.0.30) (2026-12-29)
+
+
+### Bug Fixes
+
+* erroneous palette selection caused by interference with site recurring job ([#73](https://github.com/atharray/geopixelcons-plusplus/issues/73)) ([5087683](https://github.com/atharray/geopixelcons-plusplus/commit/5087683150e7e8c41e12000e48cd164b63091532))
+
 ## [2.0.29](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.28...v2.0.29) (2026-12-25)
 
 
