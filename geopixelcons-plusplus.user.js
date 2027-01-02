@@ -2,13 +2,13 @@
 // @name         GeoPixelcons++
 // @namespace    http://tampermonkey.net/
 // x-release-please-start-version
-// @version      2.0.30
+// @version      2.0.31
 // x-release-please-end
 // @description  Unified GeoPixels enhancement suite - by Pixelcons
 // @author       ariapokoteng, Manako, D.V.H., JainIlluverii, September
 // @match        *://geopixels.net/*
 // @match        *://*.geopixels.net/*
-// @require      https://cdn.jsdelivr.net/gh/atharray/geopixelcons-library@v2.25.1/dist/geopixelcons-library.js#sha256-6ro00INjfEf0gErwMTuiB130KRXyJpcCqIe1TaqPMew=
+// @require      https://cdn.jsdelivr.net/gh/atharray/geopixelcons-library@v2.25.2/dist/geopixelcons-library.js#sha256-e2eFGTTswSSQUohj6YZpYGm+AY05uXzHNDydywZMmp8=
 // @grant        GM_download
 // @grant        GM_xmlhttpRequest
 // @grant        GM_setValue
@@ -25,7 +25,7 @@
     'use strict';
 
     // x-release-please-start-version
-    const VERSION = '2.0.30';
+    const VERSION = '2.0.31';
     // x-release-please-end
     const library = typeof GeoPixelconsLibrary !== 'undefined'
         ? GeoPixelconsLibrary
