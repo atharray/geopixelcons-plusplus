@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.31](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.30...v2.0.31) (2027-01-02)
+
+
+### Bug Fixes
+
+* retire the Christmas badge and our Log Out button ([#76](https://github.com/atharray/geopixelcons-plusplus/issues/76)) ([ca8d544](https://github.com/atharray/geopixelcons-plusplus/commit/ca8d544ddecfbab3cf93b1d0281546f272052000))
+
 ## [2.0.30](https://github.com/atharray/geopixelcons-plusplus/compare/v2.0.29...v2.0.30) (2026-12-29)
 
 
