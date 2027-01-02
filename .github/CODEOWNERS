@@ -1,0 +1,2 @@
+# Workflows can publish to Greasyfork, so only the owner may change them.
+/.github/ @atharray

@@ -13,8 +13,8 @@ user has tested the candidate in Tampermonkey and explicitly approves release
 in the current conversation, you may merge the feature PR and verified Release
 Please PR through normal branch protection. Never write directly to `main`,
 force-push, self-approve a required review, or change/delete tags. Run `npm run
-verify` before committing runtime or release changes. Greasyfork upload remains
-a manual user action.
+verify` before committing runtime or release changes. Deploy to Greasyfork only
+when the user asks, with the workflow described in AGENTS.md.
 
 Whenever `library.require.json` changes here in response to a
 `geopixelcons-library` merge, tell the user the resulting `@require` line

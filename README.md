@@ -28,7 +28,8 @@ is public and its **downloaded** jsDelivr bytes match the SRI value.
 4. Afterwards Release Please opens a release PR from merged `feat:` or `fix:`
    work. With the same release authorization, the agent verifies and merges it
    to create future stable tags and rebuilt userscript assets.
-5. Upload only a stable release asset to Greasyfork—never a preview tag.
+5. When the user asks, the agent runs **Deploy to Greasyfork** from GitHub
+   Actions for a stable release—never a preview tag.
 
 The library must be released and CDN-verified before this shell is released.
 See [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) for the AI Git agreement.
