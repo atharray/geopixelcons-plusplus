@@ -1,0 +1,103 @@
+name: Deploy to Greasyfork
+
+# Publishes an already released version. The publish job puts the script on the
+# `greasyfork` branch. Greasyfork syncs from that branch through a repository
+# webhook and uses the commit message as its changelog.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Released version to deploy, such as 2.0.31
+        required: true
+        type: string
+      changelog:
+        description: One short sentence, shown on Greasyfork
+        required: true
+        type: string
+      dry_run:
+        description: Only run the checks
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: greasyfork-deploy
+  cancel-in-progress: false
+
+env:
+  SCRIPT_FILE: geopixelcons-plusplus.user.js
+
+jobs:
+  check:
+    # triggering_actor differs from actor when someone else re-runs a run.
+    if: github.actor == 'atharray' && github.triggering_actor == 'atharray' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      sha256: ${{ steps.check.outputs.sha256 }}
+    env:
+      VERSION: ${{ inputs.version }}
+      CHANGELOG: ${{ inputs.changelog }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out the deploy checks
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 22
+      - name: Check the version and changelog
+        run: node .github/scripts/greasyfork-check.mjs inputs
+      - name: Require a stable release made from main
+        run: |
+          gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName,isDraft,isPrerelease > release.json
+          git merge-base --is-ancestor "refs/tags/v$VERSION" HEAD || { echo "::error::v$VERSION was not released from main."; exit 1; }
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern user.js --output released.user.js
+      - name: Rebuild and test the released source
+        run: |
+          git worktree add --detach source "refs/tags/v$VERSION"
+          cd source
+          npm ci
+          npm run verify
+      - name: Read the version that is live now
+        run: git show "origin/greasyfork:$SCRIPT_FILE" > live.user.js
+      - name: Check the released script
+        id: check
+        run: |
+          node --check source/dist/user.js
+          node .github/scripts/greasyfork-check.mjs release
+
+  publish:
+    needs: check
+    if: ${{ !inputs.dry_run }}
+    runs-on: ubuntu-latest
+    # The key is stored in this environment, which only accepts runs from main.
+    environment: greasyfork
+    steps:
+      - name: Check out the live branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: greasyfork
+          path: live
+          ssh-key: ${{ secrets.GREASYFORK_DEPLOY_KEY }}
+      - name: Publish the checked script
+        env:
+          VERSION: ${{ inputs.version }}
+          CHANGELOG: ${{ inputs.changelog }}
+          SHA256: ${{ needs.check.outputs.sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern user.js --output new.user.js
+          echo "$SHA256  new.user.js" | sha256sum --check --strict
+          cp new.user.js "live/$SCRIPT_FILE"
+          cd live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$SCRIPT_FILE"
+          git commit --message "$CHANGELOG"
+          git push origin HEAD:refs/heads/greasyfork
+          echo "Deployed $VERSION: $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"

@@ -46,8 +46,7 @@ and the resulting Release Please PR through the normal protected branch flow.
 Preview tags are test candidates, not Greasyfork releases. A local
 Tampermonkey test is the user's approval gate. Stable tags are created after
 explicit live-test approval by merging a verified Release Please PR, except
-for the explicitly manual one-time `v2.0.0` bootstrap workflow. Greasyfork
-upload is always manual.
+for the explicitly manual one-time `v2.0.0` bootstrap workflow.
 
 ## Preview tag rule
 
@@ -71,6 +70,27 @@ paste temporarily into Tampermonkey. For a library change, first give them the
 immutable preview library `@require` URL with its SRI suffix. The user tests,
 restores their local stable script, and reports either failure details or
 explicit release approval. Never publish a preview to Greasyfork.
+
+## Greasyfork deploy
+
+Deploy only when the user asks for it in the current conversation, and only a
+stable release. The changelog is one short sentence.
+
+```powershell
+gh workflow run greasyfork-deploy.yml --ref main -f version=2.0.31 -f changelog="One short sentence."
+```
+
+Add `-f dry_run=true` to run only the checks. The workflow puts the released
+script on the `greasyfork` branch, and Greasyfork syncs from there through a
+repository webhook. After the run, read Greasyfork's answer in the webhook's
+latest delivery; a green run alone does not prove that Greasyfork updated.
+
+- Never push to `greasyfork` any other way, and never edit the code on
+  Greasyfork: the next deploy overwrites it.
+- Only `atharray` can start a deploy. The deploy key is in the `greasyfork`
+  environment, which only accepts runs from `main`.
+- `.github/` needs the owner's review. AI may open those pull requests but must
+  not merge them around that rule.
 
 ## Cross-repository release order
 
